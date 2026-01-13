@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百年之路</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === 全局变量和重置 === */
+        :root {
+            --primary: #F39800;
+            --secondary: #2D5A27;
+            --accent: #B73225;
+            --light: #F8F5F0;
+            --dark: #333333;
+            --text: #444444;
+            --whiteColor: #FFFFFF;
+            --btnColor: #FACD89;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        /* === 通用样式 === */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--btnColor);
+            color: black;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: black;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+                
+        /* === 页面内容区域 === */
+        .page-content {
+            padding-top: 10px;
+            min-height: calc(100vh - 200px);
+            transition: var(--transition);
+        }
+        
+
+        /* === 百年之路页面样式 === */
+        .history {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            padding: 20px 0 50px 0;
+        }
+        
+        .history-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .history-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background-color: var(--primary);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: calc(50% - 30px);
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        .timeline-content h3{
+            text-align: center;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            border: 5px solid white;
+            z-index: 2;
+        }
+        
+        
+        /* === 响应式设计 === */
+        /* 平板设备响应式 */
+        @media (max-width: 992px) {
+            
+            
+        }
+        /* 移动端响应式 */
+        @media (max-width: 768px) {
+            
+        }
+        /* 小屏幕移动端响应式 */
+        @media (max-width: 576px) {
+            
+        }
+        @media (max-width: 480px) {
+            
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- 主内容区域 - 所有页面内容都在这里 -->
+    <main id="main-content" class="page-content">
+        <!-- 百年之路页面 -->
+        <section id="history" class="history section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>仁心医者 百年之路</h2>
+                    <p>从医圣故里出发，跨越时空的温暖承诺</p>
+                </div>
+                
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>百年传承</h3>
+                            <p>在华夏文明的深厚土壤中，医者仁心的精神如血脉般世代流淌。我家祖辈世代居住于医圣故里，悬壶济世之风浸润门庭。先祖们深受"救死扶伤、医者仁心"古训的熏陶，从此立下家规，世代以医为业，以守护乡邻健康为己任。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>缘起藏医古方</h3>
+                            <p>在漫长的行医实践中，一段特别的缘分悄然降临。家族一位先辈在游历四方、精研医术时，有幸得到一位藏医友人的无私馈赠——一个用于调理血管、通达脉络的古方。此方效用显著，但其中几味关键药材源自雪域高原，难以在内地常态获取，限制了它惠及更多人的可能。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>跨越世纪的探索</h3>
+                            <p>自那时起，家族便开启了一项跨越世纪的探索：如何让这份智慧的结晶突破地域的束缚？历经数代人的临床实践与潜心钻研，我们依据中医理论"异病同治，同病异治"的辩证思想，以及药材的性味归经，逐步以更易得的中原道地药材进行替代与配伍优化。令人振奋的是，改良后的方剂不仅保留了原方的精髓，其调理效果在实践中反馈更为显著。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>从"治病的药"到"养生的食"</h3>
+                            <p>然而，秉承"上工治未病"的理念与家族仁爱的初心，我们始终思考着一个更深层的问题：能否将"治病的药"转化为"养生的食"，让健康养护融入日常，防患于未然？于是，近几十年来，我们再次开启了配方的现代化转化。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>现代科学交融</h3>
+                            <p>依托现代营养学对"药食同源"物质的深入研究，我们精心甄选《本草纲目》及国家认证名录中的天然食材，对古方进行科学改良与精炼，在去除传统药材潜在峻性的同时，保留并增强了其调理养护的核心价值。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>帕瑞梵纳诞生</h3>
+                            <p>今天，【帕瑞梵纳·姜黄黑豆复合固体饮料】正是这份百年仁心与现代科学交融的产物。它不再是一剂苦口的汤药，而是一种承载着家族世代医者仁心、适合每日温和滋养的膳食精华。我们传承的不仅是一个方剂，更是一份"医者父母心"的关爱，希望能以更安全、更便捷的方式，守护当代人血脉的通畅与活力。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

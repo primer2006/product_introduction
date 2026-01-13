@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帕瑞梵纳 - 天然降脂抗炎，守护血管健康</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === 全局变量和重置 === */
+        :root {
+            --primary: #F39800;
+            --secondary: #2D5A27;
+            --accent: #B73225;
+            --light: #F8F5F0;
+            --dark: #333333;
+            --text: #444444;
+            --whiteColor: #FFFFFF;
+            --btnColor: #FACD89;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        /* === 通用样式 === */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            background-color: var(--light);
+        }
+        
+        .section-title-box {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+            position: relative;
+            background-color: white;
+            border-radius: 10px;
+        }
+        .section-title{
+            margin: 0;
+            padding: 0;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--btnColor);
+            color: black;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: black;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+                
+        /* === 页面内容区域 === */
+        .page-content {
+            padding-top: 10px;
+            min-height: calc(100vh - 200px);
+            transition: var(--transition);
+        }
+
+        /* === 核心成分页面样式 === */
+        #core-idea{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            padding: 20px 0 50px 0;
+        }
+        .core-idea-header{
+            display: flex; 
+            align-items: center; 
+            margin-top: 30px; 
+            padding: 20px; 
+             
+            border-radius: 10px;
+        }        
+        .core-idea-boxes {
+            border-left: 6px solid #EA68A2;
+            padding-left: 10px;
+            margin-bottom: 30px;
+            margin-left: 16px;
+        }
+        .core-idea-box {
+            border-radius: 0 10px 10px 0;
+            padding-left: 20px;
+        }
+        .core-idea-box h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .core-idea-img{
+            text-align: center;
+        }
+        .core-idea-img img{
+            width: 100%;
+            height: 100%;
+        }
+
+        .core-idea-info-box{
+            margin: 10px 0;
+            padding: 10px 0;
+            background-color: white;
+            border-radius: 10px;
+        }
+        .core-idea-info-box p{
+            margin: 20px 30px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- 主内容区域 - 所有页面内容都在这里 -->
+    <main id="main-content" class="page-content">
+        
+        <!-- 核心理念页面 -->
+        <section id="core-idea" class="section-padding">
+            <div class="container">
+                <div  class="section-title-box">
+                    <div class="section-title">
+                        <h2>核心理念</h2>
+                        <p>血脉清，脉络通 - 中西医结合的智慧</p>
+                    </div>
+                </div>
+                
+                <div class="core-idea-boxes">
+                    <div class="core-idea-box">
+                        <h3>药食同源，治未病</h3>
+                        <p>将传统中医智慧与现代营养学结合，让健康养护融入日常，防患于未然。</p>
+                    </div>
+                </div>
+
+                <div class="core-idea-img">
+                    <img src="./images/xx.png">
+                </div>
+
+                <div class="core-idea-info-box">
+                    <p>本产品基于"血脉清，脉络通"的中西医结合理念，深度融合东方"药食同源"智慧与现代营养科学，精选八种天然成分，专为调节血脂、抑制慢性炎症、预防动脉粥样硬化而精准协同配伍，打造的一款全方位支持身体平衡与活力的复合配方产品。</p>
+                    <p style="margin-top: 20px;">采用协同增效原理，通过多靶点、协同干预的方式，针对血脂代谢异常及血管炎性反应这一动脉硬化的核心病理环节，提供天然、综合的日常调理支持。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

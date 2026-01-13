@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帕瑞梵纳 - 天然降脂抗炎，守护血管健康</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === 全局变量和重置 === */
+        :root {
+            --primary: #F39800;
+            --secondary: #2D5A27;
+            --accent: #B73225;
+            --light: #F8F5F0;
+            --dark: #333333;
+            --text: #444444;
+            --whiteColor: #FFFFFF;
+            --btnColor: #FACD89;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        /* === 通用样式 === */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        /* === 作用机制页面样式 === */
+        .mechanism {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            padding: 20px 0 50px 0;
+        }
+        
+        .mechanism-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 20px;
+        }
+        
+        .mechanism-step {
+            text-align: center;
+            flex: 1; /* 关键：平均分配空间 */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            z-index: 2;
+            position: relative;
+            top: 30px;
+        }
+        
+        .step-content {
+            border: 3px solid #005752;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-top: 40px;
+        }
+        
+        .step-content h3 {
+            background-color: #F39800;
+            text-align: center;
+            padding: 16px 10px;
+            margin: 0;
+            flex-shrink: 0;
+            font-size: 1.4rem;
+        }
+        
+        .step-content p {
+            text-align: left;
+            padding: 20px 15px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .info-box-last-div {
+            text-align: center; 
+            margin-top: 20px; 
+        }
+        
+        .info-box-last-div p {
+            display: inline;
+            font-weight: bold; 
+            color: var(--secondary);
+            border-width: 2px;
+            border-style: solid;
+            border-left: #005752;
+            border-right: #005752;
+            padding: 10px;
+        }
+        
+        /* === 响应式设计 === */
+        /* 平板设备响应式 - 保持水平排列，但增加间距 */
+        @media (max-width: 992px) {
+            .mechanism-diagram {
+                gap: 15px; /* 减少间距以适应小屏幕 */
+            }
+            
+            .step-content h3 {
+                font-size: 1.2rem;
+                padding: 14px 8px;
+            }
+            
+            .step-content p {
+                padding: 15px 10px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* 小屏幕平板响应式 */
+        @media (max-width: 768px) {
+            .step-number {
+                top: 30px;
+            }
+        }
+        
+        /* 移动端响应式 */
+        @media (max-width: 576px) {
+            .section-padding {
+                padding: 30px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .step-content h3 {
+                padding: 12px 10px;
+                font-size: 1.2rem;
+            }
+            
+            .step-content p {
+                padding: 15px 10px;
+                font-size: 0.95rem;
+            }
+            
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                top: 25px;
+            }
+        }
+        
+        /* 超小屏幕移动端响应式 */
+        @media (max-width: 480px) {
+            
+            .step-content {
+                padding-top: 35px;
+            }
+            
+            .mechanism-diagram {
+                flex-direction: column; /* 在小屏幕下改为垂直排列 */
+                gap: 30px;
+            }
+            .mechanism-step {
+                min-width: 100%; /* 确保占满整个宽度 */
+            }
+            
+        }
+        
+        /* 非常小的屏幕 */
+        @media (max-width: 380px) {
+            .mechanism-step {
+                min-width: 100%; /* 确保占满整个宽度 */
+            }
+            
+            .step-content h3 {
+                font-size: 1.1rem;
+                padding: 10px 8px;
+            }
+            
+            .step-content p {
+                font-size: 0.9rem;
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 主内容区域 - 所有页面内容都在这里 -->
+    <main class="page-content">
+        
+        <!-- 作用机制页面 -->
+        <section id="mechanism" class="mechanism section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>作用机制与通路</h2>
+                    <p>多通路协同作用，干预动脉粥样硬化关键环节</p>
+                </div>
+                
+                <div class="mechanism-diagram">
+                    <div class="mechanism-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>源头降脂</h3>
+                            <p>通过影响肝脏的脂质代谢，抑制坏胆固醇(LDLC)的合成，同时促进坏胆固醇(LDLC)的排泄，从而降低血液中的坏胆固醇(LDLC)水平。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mechanism-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>抑制氧化，抗炎治本</h3>
+                            <p>姜黄烯、生物碱、VC、花青素、姜黄素、多酚类、黄酮类化合物、薄荷醇、薄荷酮、薄荷异黄酮、蒲公英甾醇、蒲公英赛醇构成抗氧化抗炎联合体，强大的抗氧化特性，可以减少氧化应激，阻止LDL氧化，降低坏胆固醇(LDLC)的氧化，强力抑制血管壁的慢性低度炎症反应，减轻内皮损伤，这是动脉硬化启动的核心事件。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mechanism-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>保护内皮</h3>
+                            <p>多种抗氧化成分共同维护血管内皮细胞功能完整性，促进一氧化氮（NO）活性，保障血管舒张能力。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <div style="display: flex; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="width: 120px; height: 120px; background-color: #007130; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;">降脂</div>
+                            <p>降低血液胆固醇</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="width: 120px; height: 120px; background-color: #EB6877; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;">抗炎</div>
+                            <p>抑制血管炎症</p>
+                        </div>
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="width: 120px; height: 120px; background-color: #7F2D00; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;">抗氧化</div>
+                            <p>保护血管内皮</p>
+                        </div>
+                    </div>
+                    <div class="info-box-last-div">
+                        <p>三大机制协同作用，全方位维护血管健康</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

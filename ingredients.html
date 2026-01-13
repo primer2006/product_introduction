@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帕瑞梵纳 - 天然降脂抗炎，守护血管健康</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === 全局变量和重置 === */
+        :root {
+            --primary: #F39800;
+            --secondary: #2D5A27;
+            --accent: #B73225;
+            --light: #F8F5F0;
+            --dark: #333333;
+            --text: #444444;
+            --whiteColor: #FFFFFF;
+            --btnColor: #FACD89;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        
+        /* === 通用样式 === */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .section-title p::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        
+        /* === 页面内容区域 === */
+        .page-content {
+            padding-top: 10px;
+            min-height: calc(100vh - 200px);
+            transition: var(--transition);
+        }
+        
+        /* === 核心成分页面样式 === */
+        .ingredients {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            padding: 20px 0 50px 0;
+        }
+        
+        .ingredient-group {
+            margin-bottom: 60px;
+        }
+        
+        .ingredient-group h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .ingredient-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .ingredient-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .ingredient-header {
+            display: flex;
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 16px;
+            align-items: baseline;
+        }
+        
+        .ingredient-header h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            margin-right: 20px;
+        }
+        
+        .ingredient-header .role {
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .ingredient-body {
+            padding: 25px;
+        }
+        
+        .ingredient-body ul {
+            list-style: none;
+            list-style-position: inside;
+            margin-bottom: 20px;
+        }
+        
+        .ingredient-body li {
+            margin-bottom: 10px;
+        }
+        
+        /* === 响应式设计 === */
+        /* 平板设备响应式 */
+        @media (max-width: 992px) {
+            
+            
+        }
+        /* 移动端响应式 */
+        @media (max-width: 768px) {
+
+            .section-padding {
+                padding: 30px 0;
+            }
+            
+        }
+        /* 小屏幕移动端响应式 */
+        @media (max-width: 576px) {
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .ingredient-cards {
+                grid-template-columns: 1fr;
+            }
+            
+        }
+        @media (max-width: 480px) {
+            
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 主内容区域 - 所有页面内容都在这里 -->
+    <main id="main-content" class="page-content">
+        
+        <!-- 核心成分页面 -->
+        <section class="ingredients section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>核心成分与靶向功效解析</h2>
+                    <p>八种天然成分，科学协同配伍</p>
+                </div>
+                
+                <div class="ingredient-group">
+                    <h3>第一组：抗炎核心（姜黄 + 黑胡椒）</h3>
+                    <div class="ingredient-cards">
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>姜黄</h4>
+                                <div class="role">君药 - 核心抗炎成分</div>
+                            </div>
+                            <div class="ingredient-body">
+                                <!-- <h4>靶向功效：</h4> -->
+                                <ul>
+                                    <li><strong>强效抗炎：</strong>抑制核因子κB（NF-κB）等关键炎症通路，降低CRP、TNF-α、IL-6等炎性因子水平，从根源减轻血管内皮炎症。</li>
+                                    <li><strong>稳定斑块：</strong>有助于减少动脉粥样硬化斑块内的炎症活动，增加斑块稳定性。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>黑胡椒</h4>
+                                <div class="role">使药 - 增效剂</div>
+                            </div>
+                            <div class="ingredient-body">
+                                <p><strong>关键作用：</strong>提高姜黄素生物利用度高达20倍，确保核心抗炎成分被高效吸收利用，是本配方生效的关键"增效剂"。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-group">
+                    <h3>第二组：降脂清血（黑豆 + 蒲公英）</h3>
+                    <div class="ingredient-cards">
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>黑豆</h4>
+                            </div>
+                            <div class="ingredient-body">
+                                <h4>靶向功效：</h4>
+                                <ul>
+                                    <li>富含植物甾醇，能在肠道与胆固醇竞争吸收，从源头辅助降低外源性胆固醇摄入</li>
+                                    <li>其含有的花青素是强力抗氧化剂，保护低密度脂蛋白不被氧化，阻断动脉硬化启动环节</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>蒲公英</h4>
+                            </div>
+                            <div class="ingredient-body">
+                                <h4>传统与现代认知：</h4>
+                                <p>传统用于清热，现代研究显示其有助于促进肝脏代谢，保肝护肝，促进脂质运转，辅助调节血脂水平。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ingredient-group">
+                    <h3>第三组：协同增效与内皮保护（小黄姜+薄荷+甘草）</h3>
+                    <div class="ingredient-cards">
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>小黄姜</h4>
+                            </div>
+                            <div class="ingredient-body">
+                                <p>与姜黄同源互补，可促进血液循环，与姜黄协同增强抗炎效果。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>薄荷</h4>
+                            </div>
+                            <div class="ingredient-body">
+                                <p>所含的薄荷醇具有轻微的舒张血管作用，并改善整体口感。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ingredient-card">
+                            <div class="ingredient-header">
+                                <h4>甘草</h4>
+                            </div>
+                            <div class="ingredient-body">
+                                <p>甘草酸具有抗炎特性，并调和诸药，改善口感，使配方更温和易服。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+</body>
+</html>

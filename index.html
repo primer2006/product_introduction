@@ -1,10 +1,2442 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Pranvana帕瑞梵纳</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帕瑞梵纳 - 天然降脂抗炎，守护血管健康</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === 全局变量和重置 === */
+        :root {
+            --primary: #F39800;
+            --secondary: #2D5A27;
+            --accent: #B73225;
+            --light: #F8F5F0;
+            --dark: #333333;
+            --text: #444444;
+            --whiteColor: #FFFFFF;
+            --btnColor: #FACD89;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+        
+        body.menu-open {
+            overflow: hidden;
+        }
+        
+        /* === 通用样式 === */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 38px;
+            background-color: var(--btnColor);
+            color: black;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: black;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* === 导航栏样式 === */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            text-decoration-line: none;    /* 现代浏览器 */
+            text-decoration: none;         /* 兼容旧浏览器 */
+        }
+        
+        .logo i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        
+        .nav-menu a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1002;
+        }
+        
+        /* === 页面内容区域 === */
+        .page-content {
+            padding-top: 10px;
+            min-height: calc(100vh - 200px);
+            transition: var(--transition);
+        }
+        
+        /* 添加页面指示器样式（用于滚动导航） */
+        .page-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            display: none; /* 默认隐藏，在桌面端显示 */
+        }
+        
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .indicator-dot.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.3);
+        }
+        
+        /* === 首页样式 === */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), 
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTAgMEgxMjAwVjgwMEgwVjBaIiBmaWxsPSIjRkZGOUU3Ii8+Cjwvc3ZnPg==');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 80px 0 30px 0;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 96%;
+            margin: 0 auto 40px;
+            color: var(--text);
+        }
+        
+        #hero-content-first-p {
+            color: var(--whiteColor);
+            background-color: var(--primary);
+            padding: 16px 16px;
+            margin: 18px 26px;
+            border-radius: 8px; /* 轻度圆角 */
+        }
+
+        .features {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            width: 65%;
+            background-color: white;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            transition: var(--transition);
+        }
+        
+        /* .feature-card:hover {
+            transform: translateY(-10px);
+        } */
+        
+        .feathure-img {
+            display: flex;
+            width: 35%;
+            justify-content: center; /* 水平居中 */
+            align-items: center;     /* 垂直居中 */
+        }
+        
+        .feathure-img img {
+            max-width: 100%;       /* 图片最大宽度 */
+            max-height: 100%;      /* 图片最大高度 */
+            width: auto;            /* 保持宽高比 */
+            height: auto;           /* 保持宽高比 */
+            object-fit: contain;    /* 完整显示图片，不会被裁剪 */
+        }
+
+
+        /* 修改：将图标和标题放在同一行 */
+        .feature-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card-header i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .feature-card-header h3 {
+            color: var(--secondary);
+            margin: 0; /* 移除原来的边距，由父容器控制 */
+            font-size: 1.5rem;
+        }
+        
+        /* === 产品基本信息页面样式 === */
+        .product-basic {
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-info-card {
+            /* display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); */
+            gap: 30px;
+            margin-bottom: 26px;
+            background-color: white;
+        }
+        
+        .info-box {
+            display: flex;
+            background-color: white;
+            /* border-radius: 10px; */
+            padding: 18px 8px 18px 28px;
+            /* box-shadow: var(--shadow); */
+            align-items: end;
+        }
+        
+        .info-box h3 {
+            color: var(--secondary);
+            /* margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary); */
+        }
+        
+        #info-box-last {
+            margin: 20px 28px;
+            /* box-shadow: var(--shadow); */
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            border-top: 2px solid var(--primary);
+        }
+
+        #info-box-last h3 {
+            color: var(--secondary);
+            padding: 16px 0;
+        }
+
+        .ingredient-list {
+            list-style-type: none;
+            display: grid;
+        }
+        .ingredient-list img{
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+        }
+        .ingredient-list li {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        #ingredient-list-1{
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        #ingredient-list-2{
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 28px;
+            margin-bottom: 10px;
+        }
+        .product—link{
+            display: flex;
+            justify-content: center;
+        }
+        .product—link a{
+            text-decoration: none;
+            margin: 0 16px;
+        }
+        /* === 核心成分页面样式 === */
+        .ingredients {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ingredient-group {
+            margin-bottom: 60px;
+        }
+        
+        .ingredient-group h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .ingredient-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .ingredient-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .ingredient-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+        }
+        
+        .ingredient-header h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .ingredient-header .role {
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .ingredient-body {
+            padding: 25px;
+        }
+        
+        .ingredient-body ul {
+            list-style-position: inside;
+            margin-bottom: 20px;
+        }
+        
+        .ingredient-body li {
+            margin-bottom: 10px;
+        }
+        
+        /* === 作用机制页面样式 === */
+        .mechanism {
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mechanism-diagram {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+        
+        .mechanism-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 30px;
+            z-index: 2;
+        }
+        
+        .step-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            flex-grow: 1;
+        }
+        
+        /* === 产品优势页面样式 === */
+        .advantages {
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin: 8px 28px;
+        }
+        
+        .advantage-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary);
+        } */
+        
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .advantage-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        /* === 产品定位页面样式 === */
+        .positioning {
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .position-box {
+            display: flex;
+            margin-bottom: 28px;
+            margin-left: 18px;
+            margin-right: 18px;
+        }
+        .position-box-img{
+            display: flex;
+            width: 35%;
+            justify-content: center; /* 水平居中 */
+            padding-top: 50px;
+        }
+        .position-box img{
+            max-width: 100%;       /* 图片最大宽度 */
+            max-height: 100%;      /* 图片最大高度 */
+            width: auto;            /* 保持宽高比 */
+            height: auto;           /* 保持宽高比 */
+            object-fit: contain;    /* 完整显示图片，不会被裁剪 */
+        }
+        .position-box-content {
+            height: 340px;
+            width: 65%;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-color: #205219;
+            border-width: 4px;
+            border-style: solid;
+        }
+        
+        .position-box-content h3 {
+            color: white;
+            background-color: #0075A9;
+            margin-bottom: 20px;
+            margin-top: 16px;
+            padding: 12px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .position-box-content ol {
+            margin: 0 10px 20px 26px;
+            /* color: var(--primary); */
+        }
+        
+        /* === 适用场景页面样式 === */
+        .scenarios {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .scenario-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .scenario-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .scenario-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .scenario-body {
+            padding: 25px;
+        }
+        
+        .scenario-body ul {
+            list-style-type: none;
+        }
+        
+        .scenario-body li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .scenario-body li:last-child {
+            border-bottom: none;
+        }
+        
+        /* === 食用方法页面样式 === */
+        .usage {
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        #usage-steps-box{
+            display: flex;
+            width: 100%;
+            gap: 10px;
+            margin-top: 20px;
+            align-items: center;
+        }
+        .usage-steps-box-img {
+            width: 55%;
+            display: flex;
+            justify-content: center;    /* 水平居中 */
+            align-items: center;        /* 垂直居中 */
+            position: relative;
+        }
+
+        .usage-steps-box-img img {
+            position: relative;         /* 改为相对定位 */
+            width: auto;                /* 自动宽度 */
+            height: auto;               /* 自动高度 */
+            max-width: 100%;            /* 限制最大宽度为容器宽度 */
+            max-height: 100%;           /* 限制最大高度为容器高度 */
+            object-fit: contain;        /* 保持图片完整显示，不裁剪 */
+        }
+        .usage-steps {
+            width: 45%;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .step {
+            display: flex;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .step-icon {
+            display: flex;
+            align-items: top;
+            justify-content: center;
+        }
+        
+        .step-icon i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        .usage-step-content{
+            text-align: left; 
+            margin-left: 30px;      
+            margin-bottom: 20px; 
+            align-items: center;    
+        }
+
+        .food-combinations {
+            /* background-color: white; */
+            /* border-radius: 10px; */
+            padding: 30px;
+            /* box-shadow: var(--shadow); */
+            /* max-width: 900px; */
+            margin: 0 auto;
+        }
+        .food-combinations h3 {
+            margin-top: 20px;
+            text-align: center; 
+            color: var(--secondary); 
+        }
+        .food-combinations p {
+            text-align: center; 
+        }
+        .food-combinations-p{
+            margin-bottom: 30px;
+        }
+        .food-category {
+            margin-bottom: 30px;
+        }
+        
+        .food-category h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light);
+        }
+        .food-category-list{
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 28px;
+        }
+        
+        .food-category-list img{
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+        }
+        .food-category-list li{
+            text-align: center;
+        }
+        
+        /* === 品质与安全页面样式 === */
+        .quality {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* .quality-steps {
+            counter-reset: quality-counter;
+        } */
+        
+        .quality-step {
+            display: flex;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+        .quality-content {
+            background-color: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            flex-grow: 1;
+        }
+        .quality-content h3{
+            margin-bottom: 10px;
+        }
+        .quality-step-img{
+            width: 100%; /* 添加这一行 */
+        }
+        .quality-step-img img{
+            max-width: 100%; /* 最大宽度不超过容器 */
+            width: 100%;
+            height: auto; /* 高度按比例自适应 */
+            display: block;
+        }
+        #quality-link{
+            margin-top: 40px;
+        }
+        
+        /* === 禁忌提示页面样式 === */
+        .taboo {
+            background-color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning-boxes {
+            border-left: 18px solid black;
+            padding-left: 10px;
+            margin-bottom: 20px;
+            margin-left: 16px;
+        }
+        .warning-box {
+            background-color: #A40000;
+            border-radius: 0 10px 10px 0;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .warning-box h3 {
+            color: white;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .warning-box p {
+            color: white;
+        }
+
+        .taboo-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .taboo-list li {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+        }
+        .taboo-list i {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .taboo-info-boxes{
+            text-align: center;
+            border-top: 3px solid black;
+            border-bottom: 3px solid black;
+            padding: 20px 0;
+            margin: 20px 16px 0 16px;
+        }
+        .taboo-info-box{
+            text-align: center;
+            font-weight: bold
+        }
+        .taboo-info-box p{
+            margin-top: 16px;
+            font-weight: bold
+        }
+        /* 主布局容器 */
+        .hexagon-layout {
+            position: relative;
+            width: clamp(300px, 80vw, 800px);
+            height: clamp(300px, 80vw, 800px);
+            margin: 0 auto 40px;
+        }
+        
+        /* 中心图片容器 */
+        .center-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* 中心图片说明文字 - 放在图片正上方 */
+        .center-caption {
+            color: white;
+            font-weight: 600;
+            font-size: clamp(16px, 2vw, 20px);
+            margin-bottom: 15px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            max-width: clamp(120px, 25vw, 200px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 中心图片 */
+        .center-hex {
+            width: clamp(120px, 25vw, 200px);
+            height: clamp(120px, 25vw, 200px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 6px solid white;
+            background: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .center-hex:hover {
+            transform: scale(1.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .center-hex img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 环绕图片的六边形轨道 - 添加旋转动画 */
+        .hex-orbit {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 自动开始旋转动画 */
+            animation: rotateOrbit 40s linear infinite;
+        }
+        
+        /* 旋转动画关键帧 */
+        @keyframes rotateOrbit {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* 外围图片容器 - 现在包含图片和文字，作为一个整体 */
+        .satellite-container {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+            width: clamp(90px, 18vw, 150px);
+            /* 关键：容器反向旋转，使图片和文字保持正面朝上 */
+            animation: counterRotate 40s linear infinite;
+        }
+        
+        @keyframes counterRotate {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(-360deg);
+            }
+        }
+        
+        /* 外围图片 */
+        .satellite-hex {
+            width: clamp(70px, 15vw, 130px);
+            height: clamp(70px, 15vw, 130px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 4px solid white;
+            background: white;
+        }
+        
+        .satellite-hex:hover {
+            transform: scale(1.15);
+            z-index: 20;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+        }
+        
+        .satellite-hex img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 外围图片说明文字 - 放在图片正下方，与图片一起旋转 */
+        .satellite-caption {
+            color: white;
+            font-weight: 600;
+            font-size: clamp(12px, 1.5vw, 16px);
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            max-width: 100%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            word-break: break-word;
+            /* 与图片同步旋转 */
+            transform-origin: center;
+        }
+        
+        /* 六等分定位 - 基于60度等分圆 */
+        /* 半径变量 */
+        :root {
+            --orbit-radius: clamp(180px, 38vw, 300px);
+        }
+        
+        /* 设置六等分位置，起始角度为0度（右侧） */
+        /* 注意：这里的定位是容器（包含图片和文字）的位置 */
+        .satellite-container:nth-child(1) {
+            /* 0度: 右侧 */
+            top: calc(50% - var(--orbit-radius) * sin(0deg));
+            left: calc(50% + var(--orbit-radius) * cos(0deg));
+        }
+        
+        .satellite-container:nth-child(2) {
+            /* 60度: 右上 */
+            top: calc(50% - var(--orbit-radius) * sin(60deg));
+            left: calc(50% + var(--orbit-radius) * cos(60deg));
+        }
+        
+        .satellite-container:nth-child(3) {
+            /* 120度: 左上 */
+            top: calc(50% - var(--orbit-radius) * sin(120deg));
+            left: calc(50% + var(--orbit-radius) * cos(120deg));
+        }
+        
+        .satellite-container:nth-child(4) {
+            /* 180度: 左侧 */
+            top: calc(50% - var(--orbit-radius) * sin(180deg));
+            left: calc(50% + var(--orbit-radius) * cos(180deg));
+        }
+        
+        .satellite-container:nth-child(5) {
+            /* 240度: 左下 */
+            top: calc(50% - var(--orbit-radius) * sin(240deg));
+            left: calc(50% + var(--orbit-radius) * cos(240deg));
+        }
+        
+        .satellite-container:nth-child(6) {
+            /* 300度: 右下 */
+            top: calc(50% - var(--orbit-radius) * sin(300deg));
+            left: calc(50% + var(--orbit-radius) * cos(300deg));
+        }
+        
+        /* 连接线（可选） */
+        .hex-orbit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: calc(var(--orbit-radius) * 2);
+            height: calc(var(--orbit-radius) * 2);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* === 页脚样式 === */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* === 响应式设计 === */
+        /* 平板设备响应式 */
+        @media (max-width: 1023px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            #ingredient-list-1{
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            #ingredient-list-2{
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 28px;
+                margin-bottom: 10px;
+            }
+
+            .food-category-list{
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 28px;
+            }
+            .advantages-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 8px;
+                margin: 8px 16px;
+            }
+            .advantage-card {
+                border-radius: 10px;
+                padding: 16px 18px;
+            }
+            
+            #usage-steps-box{
+                height: 460px;
+                margin: 0;
+            }
+            .usage-steps-box-img {
+                width: 45%;
+            }
+            .usage-steps {
+                width: 55%;
+            }
+
+            .usage-steps-box-img img {
+                padding: 30px 0px;
+                max-width: 80%;            /* 限制最大宽度为容器宽度 */
+                max-height: 420px;           /* 限制最大高度为容器高度 */
+            }
+            
+            .step {
+                margin-bottom: 30px;
+            }
+
+            .quality-step-img img{
+                max-width: 100%; 
+            }
+            
+        }
+        /* 移动端响应式 --- 大屏手机*/
+        @media (max-width: 768px) {
+            
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+        
+            .section-padding {
+                padding: 30px 0;
+            }
+            
+            .ingredient-list img{
+                width: 100px;
+                height: 100px;
+            }
+            #ingredient-list-1{
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+            #ingredient-list-2{
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 28px;
+                margin-bottom: 10px;
+            }
+
+            .food-category-list{
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 28px;
+            }
+            .food-category-list img{
+                width: 100px;
+                height: 100px;
+            }
+
+            /* 旋转图片 */
+            :root {
+                --orbit-radius: clamp(150px, 32vw, 230px);
+            }
+            
+            .center-hex {
+                width: clamp(100px, 22vw, 150px);
+                height: clamp(100px, 22vw, 150px);
+            }
+            
+            .satellite-hex {
+                width: clamp(60px, 13vw, 100px);
+                height: clamp(60px, 13vw, 100px);
+            }
+            
+            .satellite-container {
+                width: clamp(80px, 16vw, 120px);
+            }
+            
+            /* 在平板设备上减慢动画速度 */
+            .hex-orbit {
+                animation-duration: 50s;
+            }
+            
+            .satellite-container {
+                animation-duration: 50s;
+            }
+            .advantages-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 8px;
+                margin: 8px 16px;
+            }
+            .advantage-card {
+                border-radius: 10px;
+                padding: 16px 18px;
+            }
+            .usage-steps-box-img {
+                width: 45%;
+            }
+            .usage-steps {
+                width: 55%;
+            }
+            
+        }
+        /* 小屏幕移动端响应式 --- 小屏手机*/
+        @media (max-width: 576px) {
+            .feature-card-header {
+                margin-bottom: 10px;
+            }
+            .hero-content p {
+                margin-bottom: 20px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .advantage-card {
+                border-radius: 10px;
+                padding: 16px 8px;
+            }
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .features, .ingredient-cards, .advantages-grid, .scenario-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .advantages-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 10px;
+                margin: 8px 8px;
+            }
+            
+            .ingredient-list img{
+                width: 80px;
+                height: 80px;
+            }
+            #ingredient-list-1{
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 22px;
+            }
+
+            #ingredient-list-2{
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 28px;
+                margin-bottom: 10px;
+            }
+            
+            .food-category-list{
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 28px;
+            }
+            .food-category-list img{
+                width: 80px;
+                height: 80px;
+            }
+            /* 在小屏幕上调整feature-card-header的布局
+            .feature-card-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .feature-card-header h3 {
+                font-size: 1.3rem;
+            } */
+            .btn {
+                padding: 12px 28px;
+                border-radius: 30px;
+            } 
+            .product—link a{
+                margin: 0 4px;
+                font-size: 0.8rem;
+            }
+            #quality-link a{
+                margin: 10px 20px 0 20px;
+            }
+            .hexagon-layout {
+                height: clamp(400px, 90vw, 500px);
+            }
+
+            .satellite-caption {
+                border-radius: 10px;
+                max-width: 110%;
+            }
+            .center-caption {
+                margin-bottom: 8px;
+                border-radius: 10px;
+                max-width: clamp(120px, 25vw, 200px);
+            }
+            .step {
+                margin-bottom: 10px;
+            }
+            
+        }
+        @media (max-width: 480px) {
+            .hexagon-layout {
+                height: clamp(400px, 90vw, 500px);
+            }
+            
+            .usage-steps-box-img {
+                width: 45%;
+            }
+            .usage-steps {
+                width: 55%;
+            }
+            .step {
+                margin-bottom: 0px;
+            }
+            .ingredient-list img{
+                width: 60px;
+                height: 60px;
+            }
+            #ingredient-list-1{
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 16px;
+            }
+
+            #ingredient-list-2{
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 16px;
+                margin-bottom: 10px;
+            }
+            .position-box-content {
+                height: 430px;
+            }
+            /* 在手机上停止旋转动画，转换为网格布局 */
+            .hex-orbit {
+                animation: none;
+            }
+            
+            .satellite-container {
+                animation: none;
+            }
+
+        }
+        
+        /* === 页面切换动画 === */
+        .page-transition-enter {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .page-transition-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .page-transition-exit {
+            opacity: 1;
+        }
+        
+        .page-transition-exit-active {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
 </head>
 <body>
-Pranvana帕瑞梵纳----生命的保护神
+    <!-- 顶部导航 -->
+    <header id="main-header">
+        <div class="container header-container">
+            <a href="#home" class="logo" data-page="home">
+                <i class="fas fa-heartbeat"></i> 帕瑞梵纳
+            </a>
+            
+            <!-- 桌面端导航菜单 -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" data-page="home" class="active">首页</a></li>
+                <li><a href="#product-basic" data-page="product-basic">产品信息</a></li>
+                <li><a href="#advantages" data-page="advantages">产品优势</a></li>
+                <li><a href="#positioning" data-page="positioning">产品定位</a></li>
+                <li><a href="#usage" data-page="usage">食用方法</a></li>
+                <li><a href="#quality" data-page="quality">品质安全</a></li>
+                <li><a href="#taboo" data-page="taboo">禁忌提示</a></li>
+            </ul>
+            
+            <!-- 移动端汉堡菜单按钮 -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 页面指示器（桌面端滚动导航） -->
+    <div class="page-indicator" id="pageIndicator">
+        <div class="indicator-dot" data-page="home"></div>
+        <div class="indicator-dot" data-page="product-basic"></div>
+        <div class="indicator-dot" data-page="advantages"></div>
+        <div class="indicator-dot" data-page="positioning"></div>
+        <div class="indicator-dot" data-page="usage"></div>
+        <div class="indicator-dot" data-page="quality"></div>
+        <div class="indicator-dot" data-page="taboo"></div>
+    </div>
+
+    <!-- 主内容区域 - 所有页面内容都在这里 -->
+    <main id="main-content" class="page-content">
+        <!-- 首页 -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>天 然 降 脂 抗 炎<br>守 护 血 管 健 康</h1>
+                <p id="hero-content-first-p">基于"血脉清，脉络通"的中西医结合理念，深度融合东方"药食同源"智慧与现代营养科学，精选八种天然成分，专为调节血脂、抑制慢性炎症、预防动脉粥样硬化而精准协同配伍。</p>
+                
+                <div class="features">
+                    <div class="feathure-img"><img src="./images/heart.png"></div>
+                    <div class="feature-card">
+                        <div class="feature-card-header">
+                            <i class="fas fa-leaf"></i>
+                            <h3>天然成分</h3>
+                        </div>
+                        <p>精选八种天然药食同源成分，安全无副作用，适合长期调理</p>
+
+                        <div class="feature-card-header">
+                            <i class="fas fa-heart"></i>
+                            <h3>双效合一</h3>
+                        </div>
+                        <p>同时针对血脂异常和血管炎症，从根源维护血管健康</p>
+
+                        <div class="feature-card-header">
+                            <i class="fas fa-flask"></i>
+                            <h3>科学验证</h3>
+                        </div>
+                        <p>基于现代药理学研究，成分协同增效，提升吸收利用率</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 产品基本信息页面 -->
+        <section id="product-basic" class="product-basic section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>产品基本信息</h2>
+                    <p>&nbsp;&nbsp;了解帕瑞梵纳的核心产品信息</p>
+                </div>
+                <div class="product-info-card">
+                    <div class="info-box">
+                        <h3>产品名称</h3>
+                        <p>&nbsp;&nbsp;&nbsp;帕瑞梵纳·姜黄黑豆复合固体饮料</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>产品形态</h3>
+                        <p>&nbsp;&nbsp;&nbsp;果蔬固体粉剂</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>产品规格</h3>
+                        <p>&nbsp;&nbsp;&nbsp;每盒56包，每包净重5g</p>
+                    </div>
+
+                    <div id="info-box-last">
+                        <h3>核心成分</h3>
+                        <div>
+                            <ul id="ingredient-list-1" class="ingredient-list">
+                                <li>
+                                    <img height="80" width="80" src="./images/black_soybean.png">
+                                    <p>黑豆</p>
+                                </li>
+                                <li>
+                                    <img height="80" width="80" src="./images/mint.png">
+                                    <p>薄荷</p>
+                                </li>
+                                <li>
+                                    <img height="80" width="80" src="./images/turmeric.png">
+                                    <p>姜黄</p>
+                                </li>
+                            </ul>
+                            <ul id="ingredient-list-2" class="ingredient-list">
+                                <li>
+                                    <img height="80" width="80" src="./images/liquorice.png">
+                                    <p>甘草</p>
+                                </li>
+                                <li>
+                                    <img height="80" width="80" src="./images/yellow_ginger.png">
+                                    <p>小黄姜</p>
+                                </li>
+                                <li>
+                                    <img height="80" width="80" src="./images/dandelion.png">
+                                    <p>蒲公英</p>
+                                </li>
+                                <li>
+                                    <img height="80" width="80" src="./images/black_pepper.png">
+                                    <p>黑胡椒</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="product—link">
+                    <a href="./core-idea.html" class="btn">核心理念</a>
+                    <a href="./ingredients.html" class="btn">功能解析</a>
+                    <a href="./mechanism.html" class="btn">作用机制</a>
+                    <a href="./history.html" class="btn">百年之路</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 产品优势页面 -->
+        <section id="advantages" class="advantages section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>产品优势</h2>
+                    <p>四大核心优势，打造安心健康选择</p>
+                </div>
+                
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <img src="./images/axe_pink.png">
+                        </div>
+                        <h3>药食同源，安心之选</h3>
+                        <p>遵循"君臣佐使"配伍理念，精选传统认知中有益健康的天然食材成分，性质温和，适合长期调理。</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <img src="./images/axe_purple.png">
+                        </div>
+                        <h3>科学协同，高效吸收</h3>
+                        <p>配方比例参考现代药理学研究，追求协同最大值，显著提升核心活性成分吸收率，确保效果基石。</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <img src="./images/axe_blue.png">
+                        </div>
+                        <h3>多靶点干预，根源调理</h3>
+                        <p>不同于单一功能产品，本配方同时针对"血脂异常"、"血管炎症"、"氧化损伤"三大环节，从降脂、抗氧化、抗炎三方面综合维护血管健康，提供系统性调理支持。</p>
+                    </div>
+                    
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <img src="./images/axe_green.png">
+                        </div>
+                        <h3>现代工艺，品质可控</h3>
+                        <p>采用低温提取工艺保留活性，全流程质量监控，成分明确，食用安心。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 产品定位页面 -->
+        <section id="positioning" class="positioning section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>产品定位与适用场景</h2>
+                    <p>明确功效，精准适用</p>
+                </div>
+                
+                <div class="positioning-content">
+                    <div class="position-box">
+                        <div class="position-box-img"><img src="./images/main_piont.png"></div>
+                        <div class="position-box-content">
+                            <h3>主要定位</h3>
+                            <ol>
+                                <li>降低血脂：总胆固醇、低密度脂蛋白胆固醇</li>
+                                <li>降低体内慢性炎症水平</li>
+                                <li>作为健康生活方式的一部分，用于动脉粥样硬化的早期预防和调理</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="position-box">
+                        <div class="position-box-content">
+                            <h3>适用人群</h3>
+                            <ol>
+                                <li>体检发现血脂轻度或中度异常，希望进行生活方式干预的成年人。</li>
+                                <li>具有肥胖、饮食油腻、久坐等心血管风险因素，需主动预防的人群。</li>
+                                <li>关注自身慢性炎症水平（如长期疲劳、关节不适）的健康管理者。</li>
+                                <li>已患有心脑血管疾病、希望减少药物副作用的患者，使用前咨询销售人员。</li>
+                            </ol>
+                        </div>
+                        <div class="position-box-img"><img src="./images/intended_users.png"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 食用方法页面 -->
+        <section id="usage" class="usage section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>食用方法与建议</h2>
+                    <p>科学食用，效果更佳</p>
+                </div>
+                
+                <div id="usage-steps-box">
+                    <div class="usage-steps-box-img">
+                        <img src="./images/preparation.png"> 
+                    </div>
+                    <div class="usage-steps">
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="usage-step-content">
+                                <h4>推荐用量</h4>
+                                <p>每日2次，每次1包</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="usage-step-content">
+                                <h4>周期建议</h4>
+                                <p>连续服用至少3个月</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-temperature-high"></i>
+                            </div>
+                            <div class="usage-step-content">
+                                <h4>水温控制</h4>
+                                <p>50-60度温开水</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-glass-whiskey"></i>
+                            </div>
+                            <div class="usage-step-content">
+                                <h4>冲调方法</h4>
+                                <p>200ml温开水冲服</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="food-combinations">
+                    <h3>增效搭配建议</h3>
+                    <p class="food-combinations-p">可以根据个人的喜好，加入适量的牛奶、果汁等，增加额外效果。</p>
+                    
+                    <div class="food-category">
+                        <h4><i class="fas fa-apple-alt"></i> 辅助降低血糖</h4>
+                        <div>
+                            <ul class="food-category-list">
+                                <li>
+                                    <img src="./images/apple.png">
+                                    <p>苹果</p>
+                                </li>
+                                <li>
+                                    <img src="./images/pomegranate.png">
+                                    <p>石榴</p>
+                                </li>
+                                <li>
+                                    <img src="./images/papaya.png">
+                                    <p>木瓜</p>
+                                </li>
+                                <li>
+                                    <img src="./images/mango.png">
+                                    <p>芒果</p>
+                                </li>
+                                <li>
+                                    <img src="./images/pineapple.png">
+                                    <p>菠萝</p>
+                                </li>
+                                <li>
+                                    <img src="./images/pitaya.png">
+                                    <p>火龙果</p>
+                                </li>
+                                <li>
+                                    <img src="./images/kiwi.png">
+                                    <p>猕猴桃</p>
+                                </li>
+                                <li>
+                                    <img src="./images/orange.png">
+                                    <p>橙子</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="food-category">
+                        <h4><i class="fas fa-tint"></i> 辅助降低血压</h4>
+                        <div>
+                            <ul class="food-category-list">
+                                <li>
+                                    <img src="./images/cantaloupe.png">
+                                    <p>哈密瓜</p>
+                                </li>
+                                <li>
+                                    <img src="./images/watermelon.png">
+                                    <p>西瓜</p>
+                                </li>
+                                <li>
+                                    <img src="./images/orange.png">
+                                    <p>橙子</p>
+                                </li>
+                                <li>
+                                    <img src="./images/banana.png">
+                                    <p>香蕉</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="food-category">
+                        <h4><i class="fas fa-heart"></i> 滋补养颜</h4>
+                        <div>
+                            <ul class="food-category-list">
+                                <li>
+                                    <img src="./images/milk.png">
+                                    <p>牛奶</p>
+                                </li>
+                                <li>
+                                    <img src="./images/longan.png">
+                                    <p>龙眼</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 品质与安全页面 -->
+        <section id="quality" class="quality section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>品质与安全承诺</h2>
+                    <p>五大保障，让您安心食用</p>
+                </div>
+                
+                <div class="quality-steps">
+                    <div class="quality-step">
+                        <div class="quality-content">
+                            <h3>A.原料精选</h3>
+                            <p>八大原料在入库前均经过层层筛选，针对农药残留、重金属污染物及致病菌等安全指标执行严格检测，确保每一批原料的源头纯净与安全可靠。</p>
+                        </div>
+                        <div class="quality-content">
+                            <h3>B.天然纯粹</h3>
+                            <p>产品配方遵循天然原则，所有成分及含量均在标签清晰标示，不添加人工香精、合成色素、防腐剂及任何非必要化学添加剂，保证产品的纯粹与天然属性。</p>
+                        </div>
+                        <div class="quality-content">
+                            <h3>C.规范生产</h3>
+                            <p>整个生产过程均在符合GMP（良好生产规范）认证的十万级洁净车间内完成，从配料到灌装，全程实现标准化、可视化管控，确保产品在生产环节的纯净与零污染。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quality-step-img">
+                    <img src="./images/quality.png">
+                </div>
+                <div class="quality-steps">    
+                    <div class="quality-step">
+                        <div class="quality-content">
+                            <h3>D.严格检测</h3>
+                            <p>每批次成品均委托国家CNAS/CMA认证的权威第三方检测机构进行独立检测，确保有效成分含量与安全性指标全面符合甚至高于国家标准，并随批次提供检测报告备查。</p>
+                        </div>
+                        <div class="quality-content">
+                            <h3>E.人保护航</h3>
+                            <p>本产品已由中国人民财产保险（PICC）承保产品责任险，为您的消费与使用提供额外保障，让您选购安心，食用无忧。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product—link" id="quality-link">
+                    <a href="#core-idea" class="btn" >安全检测报告</a>
+                    <a href="#positioning" class="btn" >人保承保证书</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 禁忌提示页面 -->
+        <section id="taboo" class="taboo section-padding">
+            <div class="container">
+                <div class="section-title">
+                    <h2>禁忌提示</h2>
+                    <p>安全第一，请仔细阅读</p>
+                </div>
+                
+                <div class="warning-boxes">
+                    <div class="warning-box">
+                        <h3>重要安全提示</h3>
+                        <p>为确保您的健康与安全，以下人群严禁使用本产品。如有疑问，请咨询专业医生。</p>
+                    </div>
+                </div>
+                
+                <div class="hexagon-layout">
+                    <!-- 中心图片和说明文字 -->
+                    <div class="center-container">
+                        <div class="center-caption">主要禁忌群体</div>
+                        <div class="center-hex">
+                            <img src="./images/all_people.png" alt="禁忌食用群体">
+                        </div>
+                    </div>
+                    
+                    <!-- 六等分环绕图片和说明文字 -->
+                    <div class="hex-orbit" id="hexOrbit">
+                        <div class="satellite-container">
+                            <div class="satellite-hex">
+                                <img src="./images/minor.png" alt="未成年人">
+                            </div>
+                            <div class="satellite-caption">未成年人</div>
+                        </div>
+                        <div class="satellite-container">
+                            <div class="satellite-hex">
+                                <img src="./images/pregnant_woman.png" alt="孕妇">
+                            </div>
+                            <div class="satellite-caption">孕妇</div>
+                        </div>
+                        <div class="satellite-container">
+                            <div class="satellite-hex">
+                                <img src="./images/liver_disease.png" alt="严重肝病患者">
+                            </div>
+                            <div class="satellite-caption">严重肝病患者</div>
+                        </div>
+                        <div class="satellite-container">
+                            <div class="satellite-hex">
+                                <img src="./images/anticoagulated_patient.png" alt="正在服用抗凝药物(如华法林)者">
+                            </div>
+                            <div class="satellite-caption">正在服用抗凝药物者</div>
+                        </div>
+                        <div class="satellite-container">
+                            <div class="satellite-hex">
+                                <img src="./images/allergy_sufferer.png" alt="过敏者">
+                            </div>
+                            <div class="satellite-caption">过敏者</div>
+                        </div>
+                        <div class="satellite-container">
+                            <div class="satellite-hex">
+                                <img src="./images/individual.png" alt="哺乳期妇女">
+                            </div>
+                            <div class="satellite-caption">哺乳期妇女</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="taboo-info-boxes">
+                    <div class="taboo-info-box">
+                        <h3>特殊人群使用建议</h3>
+                        <p>其他特殊人群（如患有慢性疾病、正在服用其他药物者）需在医生指导下使用帕瑞梵纳产品。</p>
+                        <p style="margin-top: 15px; color: var(--accent); font-weight: bold;">注意：本产品为膳食补充剂，不能替代药物治疗。如有严重健康问题，请及时就医。</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>关于帕瑞梵纳</h3>
+                    <p>传承百年中医智慧，结合现代营养科学，致力于为人们提供天然、安全、有效的血管健康解决方案。</p>
+                </div>
+                <!-- <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#product-basic" data-page="product-basic">产品信息</a></li>
+                        <li><a href="#ingredients" data-page="ingredients">核心成分</a></li>
+                        <li><a href="#usage" data-page="usage">食用方法</a></li>
+                        <li><a href="#quality" data-page="quality">品质安全</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>重要提示</h3>
+                    <ul class="footer-links">
+                        <li><a href="#taboo" data-page="taboo">禁忌人群</a></li>
+                        <li><a href="#positioning" data-page="positioning">适用人群</a></li>
+                        <li><a href="#mechanism" data-page="mechanism">作用机制</a></li>
+                        <li><a href="#history" data-page="history">品牌故事</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>健康咨询</h3>
+                    <p>如有健康问题，请咨询专业医生或营养师。本产品不能替代药物治疗。</p>
+                </div> -->
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 帕瑞梵纳·姜黄黑豆复合固体饮料 保留所有权利</p>
+                <!-- <p>本产品为膳食补充剂，不能替代药物。如有严重健康问题，请及时就医。</p> -->
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === 页面配置 ===
+        const pages = [
+            { id: 'home', title: '首页' },
+            { id: 'product-basic', title: '产品基本信息' },
+            { id: 'advantages', title: '产品优势' },
+            { id: 'positioning', title: '产品定位与适用场景' },
+            { id: 'usage', title: '食用方法与建议' },
+            { id: 'quality', title: '品质与安全承诺' },
+            { id: 'taboo', title: '禁忌提示' },
+        ];
+
+        // === DOM元素引用 ===
+        const mainHeader = document.getElementById('main-header');
+        const navMenu = document.getElementById('navMenu');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const navLinks = document.querySelectorAll('.nav-menu a, .footer-links a, .logo');
+        const indicatorDots = document.querySelectorAll('.indicator-dot');
+
+        // === 滚动导航变量 ===
+        let isScrolling = false;
+        let scrollTimeout;
+        let currentPageIndex = 0;
+        let isUserScrolling = false; // 标记用户是否正在主动滚动
+
+        // === 平滑滚动到页面 ===
+        function scrollToPage(pageId, smooth = true) {
+            // 如果是用户点击导航，则滚动到页面顶部
+            if (!isUserScrolling) {
+                const targetSection = document.getElementById(pageId);
+                if (targetSection) {
+                    if (smooth) {
+                        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        targetSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+                    }
+                    
+                    // 更新URL哈希
+                    window.history.replaceState({}, '', `#${pageId}`);
+                    
+                    // 更新导航状态
+                    updateActiveNav(pageId);
+                    
+                    // 更新页面标题
+                    const pageTitle = pages.find(p => p.id === pageId)?.title || '首页';
+                    document.title = `帕瑞梵纳 - ${pageTitle}`;
+                }
+            }
+        }
+
+        // === 更新导航状态 ===
+        function updateActiveNav(pageId) {
+            // 更新顶部导航菜单
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('data-page') || 
+                                (link.getAttribute('href') && link.getAttribute('href').substring(1));
+                
+                if (linkPage === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // 更新页面指示器
+            indicatorDots.forEach(dot => {
+                if (dot.getAttribute('data-page') === pageId) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // 更新当前页面索引
+            currentPageIndex = pages.findIndex(p => p.id === pageId);
+        }
+
+        // === 检测当前可见的页面 ===
+        function detectVisiblePage() {
+            if (isScrolling || isUserScrolling) return;
+            
+            const sections = pages.map(page => ({
+                id: page.id,
+                element: document.getElementById(page.id),
+                top: 0,
+                bottom: 0,
+                height: 0
+            }));
+            
+            // 获取视口高度
+            const viewportHeight = window.innerHeight;
+            const scrollY = window.scrollY;
+            
+            // 计算每个section的位置
+            sections.forEach(section => {
+                if (section.element) {
+                    const rect = section.element.getBoundingClientRect();
+                    section.top = rect.top + scrollY;
+                    section.bottom = rect.bottom + scrollY;
+                    section.height = rect.height;
+                }
+            });
+            
+            // 找到当前滚动位置所在的section
+            let currentSectionId = 'home';
+            let maxVisibleRatio = 0;
+            
+            // 检查哪个section在视口中占据的比例最大
+            sections.forEach(section => {
+                if (section.element) {
+                    // 计算section在视口中的可见部分
+                    const visibleTop = Math.max(0, scrollY - section.top);
+                    const visibleBottom = Math.min(viewportHeight, section.bottom - scrollY);
+                    const visibleHeight = Math.min(visibleBottom, section.height - visibleTop);
+                    
+                    if (visibleHeight > 0) {
+                        const visibleRatio = visibleHeight / Math.min(viewportHeight, section.height);
+                        
+                        if (visibleRatio > maxVisibleRatio) {
+                            maxVisibleRatio = visibleRatio;
+                            currentSectionId = section.id;
+                        }
+                    }
+                }
+            });
+            
+            // 只有当某个section在视口中占据至少30%时才更新导航
+            if (maxVisibleRatio > 0.3) {
+                // 更新导航状态，但不滚动
+                updateActiveNav(currentSectionId);
+                
+                // 更新URL哈希，但不添加历史记录
+                if (window.location.hash.substring(1) !== currentSectionId) {
+                    window.history.replaceState({}, '', `#${currentSectionId}`);
+                    
+                    // 更新页面标题
+                    const pageTitle = pages.find(p => p.id === currentSectionId)?.title || '首页';
+                    document.title = `帕瑞梵纳 - ${pageTitle}`;
+                }
+            }
+        }
+
+        // === 处理滚动事件 ===
+        function handleScroll() {
+            isScrolling = true;
+            isUserScrolling = true; // 标记为用户滚动
+            
+            // 清除之前的定时器
+            clearTimeout(scrollTimeout);
+            
+            // 检测当前可见的页面
+            detectVisiblePage();
+            
+            // 设置滚动结束检测
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+                isUserScrolling = false; // 滚动结束，重置标记
+            }, 150);
+        }
+
+        // === 事件监听器 ===
+        // 导航链接点击事件
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                isUserScrolling = false; // 标记为不是用户滚动
+                
+                const pageId = this.getAttribute('data-page') || 
+                            (this.getAttribute('href') && this.getAttribute('href').substring(1));
+                
+                if (pageId) {
+                    scrollToPage(pageId);
+                }
+            });
+        });
+
+        // 页面指示器点击事件
+        indicatorDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                isUserScrolling = false; // 标记为不是用户滚动
+                
+                const pageId = this.getAttribute('data-page');
+                if (pageId) {
+                    scrollToPage(pageId);
+                }
+            });
+        });
+
+        // 监听滚动事件
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        // 监听浏览器历史记录变化（前进/后退按钮）
+        window.addEventListener('popstate', () => {
+            isUserScrolling = false; // 标记为不是用户滚动
+            
+            const pageId = getPageFromHash();
+            if (pageId) {
+                scrollToPage(pageId, false);
+            }
+        });
+
+        // 监听滚动事件，添加导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+
+        // 移动端菜单按钮点击事件
+        mobileMenuBtn.addEventListener('click', () => {
+            // 简单的移动端菜单切换
+            navMenu.classList.toggle('mobile-show');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('mobile-show') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // 移动端菜单项点击后关闭菜单
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1023) {
+                    navMenu.classList.remove('mobile-show');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        // 从URL哈希获取页面ID
+        function getPageFromHash() {
+            const hash = window.location.hash.substring(1);
+            return pages.some(p => p.id === hash) ? hash : 'home';
+        }
+
+        // === 初始化函数 ===
+        function init() {
+            // 根据URL哈希初始化页面
+            const initialPage = getPageFromHash();
+            
+            // 如果URL中有哈希且不是首页，则滚动到对应页面
+            if (initialPage !== 'home') {
+                // 使用requestAnimationFrame确保DOM完全加载
+                requestAnimationFrame(() => {
+                    scrollToPage(initialPage, false);
+                });
+            }
+            
+            // 更新导航状态
+            updateActiveNav(initialPage);
+            
+            // 在桌面端显示页面指示器
+            if (window.innerWidth > 1023) {
+                pageIndicator.style.display = 'flex';
+            }
+            
+            // 添加移动端菜单样式
+            const style = document.createElement('style');
+            style.textContent = `
+                @media (max-width: 1023px) {
+                    .nav-menu.mobile-show {
+                        display: flex !important;
+                        flex-direction: column;
+                        position: fixed;
+                        top: 70px;
+                        left: 0;
+                        width: 100%;
+                        background-color: white;
+                        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                        z-index: 999;
+                    }
+                    
+                    .nav-menu.mobile-show li {
+                        margin: 0;
+                        border-bottom: 1px solid #eee;
+                    }
+                    
+                    .nav-menu.mobile-show a {
+                        display: block;
+                        padding: 15px 20px;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // === 启动应用 ===
+        document.addEventListener('DOMContentLoaded', init);
+
+
+        // 获取DOM元素
+        const radiusSlider = document.getElementById('radius');
+        const radiusValue = document.getElementById('radiusValue');
+        const rotationSpeedSlider = document.getElementById('rotationSpeed');
+        const speedValue = document.getElementById('speedValue');
+        const centerSizeSlider = document.getElementById('centerSize');
+        const centerSizeValue = document.getElementById('centerSizeValue');
+        const hexOrbit = document.getElementById('hexOrbit');
+        const centerHex = document.querySelector('.center-hex');
+        const toggleRotationBtn = document.getElementById('toggleRotationBtn');
+        const root = document.documentElement;
+        
+        // 旋转状态
+        let isRotating = true;
+        
+        // 初始化：自动开始旋转
+        window.addEventListener('DOMContentLoaded', () => {
+            startRotation();
+            updateSpeedIndicator(40); // 初始速度40s
+        });
+        
+        // 更新半径
+        radiusSlider.addEventListener('input', function() {
+            const radius = this.value;
+            radiusValue.textContent = `${radius}px`;
+            root.style.setProperty('--orbit-radius', `${radius}px`);
+        });
+        
+        // 更新旋转速度
+        rotationSpeedSlider.addEventListener('input', function() {
+            const speed = this.value;
+            speedValue.textContent = `${speed}s`;
+            
+            // 更新轨道旋转速度
+            hexOrbit.style.animationDuration = `${speed}s`;
+            
+            // 更新所有卫星容器的反向旋转速度
+            const satelliteContainers = document.querySelectorAll('.satellite-container');
+            satelliteContainers.forEach(container => {
+                container.style.animationDuration = `${speed}s`;
+            });
+            
+            // 更新速度指示器
+            updateSpeedIndicator(speed);
+        });
+        
+        // 更新速度指示器
+        function updateSpeedIndicator(speed) {
+            const dots = document.querySelectorAll('.speed-dot');
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // 根据速度值点亮相应的点
+            let activeIndex;
+            if (speed >= 80) activeIndex = 0;      // 非常慢
+            else if (speed >= 60) activeIndex = 1; // 慢
+            else if (speed >= 40) activeIndex = 2; // 中速
+            else if (speed >= 20) activeIndex = 3; // 快
+            else activeIndex = 4;                  // 非常快
+            
+            dots[activeIndex].classList.add('active');
+        }
+        
+        // 更新中心图片大小
+        centerSizeSlider.addEventListener('input', function() {
+            const size = this.value;
+            centerSizeValue.textContent = `${size}px`;
+            centerHex.style.width = `${size}px`;
+            centerHex.style.height = `${size}px`;
+        });
+        
+        // 开始旋转
+        function startRotation() {
+            hexOrbit.style.animationPlayState = 'running';
+            
+            // 更新所有卫星容器的动画状态
+            const satelliteContainers = document.querySelectorAll('.satellite-container');
+            satelliteContainers.forEach(container => {
+                container.style.animationPlayState = 'running';
+            });
+            
+            isRotating = true;
+            toggleRotationBtn.textContent = '暂停旋转';
+            
+            // 更新状态指示器
+            updateStatusIndicator('旋转中');
+        }
+        
+        // 暂停旋转
+        function pauseRotation() {
+            hexOrbit.style.animationPlayState = 'paused';
+            
+            // 更新所有卫星容器的动画状态
+            const satelliteContainers = document.querySelectorAll('.satellite-container');
+            satelliteContainers.forEach(container => {
+                container.style.animationPlayState = 'paused';
+            });
+            
+            isRotating = false;
+            toggleRotationBtn.textContent = '开始旋转';
+            
+            // 更新状态指示器
+            updateStatusIndicator('已暂停');
+        }
+        
+        // 更新状态指示器
+        function updateStatusIndicator(status) {
+            const statusIndicator = document.querySelector('.status-indicator span');
+            if (status === '旋转中') {
+                statusIndicator.textContent = '旋转动画已自动开始，文字与图片同步旋转';
+                document.querySelector('.status-dot').style.background = '#00ff00';
+            } else {
+                statusIndicator.textContent = '旋转动画已暂停';
+                document.querySelector('.status-dot').style.background = '#ff9900';
+            }
+        }
+        
+        // 切换旋转状态
+        function toggleRotation() {
+            if (isRotating) {
+                pauseRotation();
+            } else {
+                startRotation();
+            }
+        }
+        
+        // 重置设置
+        function resetSettings() {
+            // 重置半径
+            radiusSlider.value = 300;
+            radiusValue.textContent = '300px';
+            root.style.setProperty('--orbit-radius', '300px');
+            
+            // 重置旋转速度
+            rotationSpeedSlider.value = 40;
+            speedValue.textContent = '40s';
+            
+            hexOrbit.style.animationDuration = '40s';
+            const satelliteContainers = document.querySelectorAll('.satellite-container');
+            satelliteContainers.forEach(container => {
+                container.style.animationDuration = '40s';
+            });
+            
+            updateSpeedIndicator(40);
+            
+            // 重置中心图片大小
+            centerSizeSlider.value = 200;
+            centerSizeValue.textContent = '200px';
+            centerHex.style.width = '200px';
+            centerHex.style.height = '200px';
+            
+            // 确保旋转是开启的
+            if (!isRotating) {
+                startRotation();
+            }
+            
+            // 重置文字显示状态
+            toggleCaptions('all');
+            document.querySelectorAll('.caption-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.caption-btn:nth-child(1)').classList.add('active');
+        }
+        
+        // 切换文字显示
+        function toggleCaptions(type) {
+            const centerCaption = document.querySelector('.center-caption');
+            const satelliteCaptions = document.querySelectorAll('.satellite-caption');
+            const captionBtns = document.querySelectorAll('.caption-btn');
+            
+            // 更新按钮状态
+            captionBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            switch(type) {
+                case 'all':
+                    centerCaption.style.display = 'block';
+                    satelliteCaptions.forEach(caption => {
+                        caption.style.display = 'block';
+                    });
+                    break;
+                case 'center':
+                    centerCaption.style.display = 'block';
+                    satelliteCaptions.forEach(caption => {
+                        caption.style.display = 'none';
+                    });
+                    break;
+                case 'satellites':
+                    centerCaption.style.display = 'none';
+                    satelliteCaptions.forEach(caption => {
+                        caption.style.display = 'block';
+                    });
+                    break;
+                case 'none':
+                    centerCaption.style.display = 'none';
+                    satelliteCaptions.forEach(caption => {
+                        caption.style.display = 'none';
+                    });
+                    break;
+            }
+        }
+        
+        // 窗口大小调整时的处理
+        window.addEventListener('resize', () => {
+            // 在小屏幕上自动停止旋转
+            if (window.innerWidth <= 480) {
+                // 在移动设备上，CSS已经设置了animation: none;
+                // 我们只需要确保JS状态正确
+                isRotating = false;
+                toggleRotationBtn.textContent = '开始旋转';
+                toggleRotationBtn.disabled = true;
+                toggleRotationBtn.style.opacity = '0.5';
+                updateStatusIndicator('已暂停');
+            } else {
+                toggleRotationBtn.disabled = false;
+                toggleRotationBtn.style.opacity = '1';
+            }
+        });
+        
+        // 初始化窗口大小检查
+        window.dispatchEvent(new Event('resize'));
+    </script>
 </body>
 </html>
